@@ -19,7 +19,12 @@ export class ProductsService {
     private readonly counterModel: Model<Counter>,
   ) {}
 
-  private async getNextSequence(seqName: string): Promise<number> {
+  /**
+   * Per-company auto-increment. Each company has its own sequence so numeric
+   * ids do not collide across tenants and remain compact (1, 2, 3...).
+   */
+  private async getNextSequence(companyId: string): Promise<number> {
+    const seqName = `productId:${companyId}`;
     const updated = await this.counterModel.findByIdAndUpdate(
       seqName,
       { $inc: { seq: 1 } },
@@ -29,39 +34,65 @@ export class ProductsService {
   }
 
   async create(createProductDto: CreateProductDto) {
-    const nextId = await this.getNextSequence('productId');
+    if (!createProductDto.companyId) {
+      throw new RpcException({
+        message: 'companyId is required to create a product',
+        status: HttpStatus.BAD_REQUEST,
+      });
+    }
+    const nextId = await this.getNextSequence(createProductDto.companyId);
     const created = new this.productModel({
       id: nextId,
+      companyId: createProductDto.companyId,
       name: createProductDto.name,
+      description: createProductDto.description ?? '',
       price: createProductDto.price,
-      available: true,
+      currency: createProductDto.currency ?? 'ARS',
+      sku: createProductDto.sku ?? '',
+      imageUrl: createProductDto.imageUrl ?? '',
+      category: createProductDto.category ?? '',
+      stock: createProductDto.stock ?? 0,
+      available: createProductDto.available ?? true,
     });
     return await created.save();
   }
 
   async findAll(paginationDto: PaginationDto) {
-    const { page, limit } = paginationDto;
-    const total = await this.productModel.countDocuments({ available: true });
+    const { page = 1, limit = 10, companyId, category } = paginationDto;
+    if (!companyId) {
+      throw new RpcException({
+        message: 'companyId is required to list products',
+        status: HttpStatus.BAD_REQUEST,
+      });
+    }
+    const filter: Record<string, unknown> = { available: true, companyId };
+    if (category) filter.category = category;
+
+    const total = await this.productModel.countDocuments(filter);
     const lastPage = Math.ceil(total / limit);
-    const baseQuery = this.productModel.find({ available: true });
-    baseQuery.skip((page - 1) * limit);
-    baseQuery.limit(limit);
-    baseQuery.sort({ id: 1 });
-    const data = await baseQuery.lean<Product[]>().exec();
+    const data = await this.productModel
+      .find(filter)
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .sort({ id: 1 })
+      .lean<Product[]>()
+      .exec();
 
     return {
       data,
       meta: {
         total,
-        page: page,
-        lastPage: lastPage,
+        page,
+        lastPage,
       },
     };
   }
 
-  async findOne(id: number) {
+  async findOne(id: number, companyId?: string) {
+    const filter: Record<string, unknown> = { id, available: true };
+    if (companyId) filter.companyId = companyId;
     const product = await this.productModel
-      .findOne({ id, available: true })
+      .findOne(filter)
       .lean<Product | null>()
       .exec();
     if (!product) {
@@ -74,47 +105,54 @@ export class ProductsService {
   }
 
   async update(id: number, updateProductDto: UpdateProductDto) {
-    const { id: __, ...data } = updateProductDto;
-    const product = await this.findOne(id);
-    if (!product) {
-      throw new RpcException(`Product with id: #${id} Not Found`);
-    }
+    const { id: __, companyId, ...data } = updateProductDto as any;
+    await this.findOne(id, companyId);
 
-    await this.productModel.updateOne({ id }, { $set: data });
+    const filter: Record<string, unknown> = { id };
+    if (companyId) filter.companyId = companyId;
+
+    await this.productModel.updateOne(filter, { $set: data });
     return await this.productModel
-      .findOne({ id })
+      .findOne(filter)
       .lean<Product | null>()
       .exec();
   }
 
-  async remove(id: number) {
-    const product = await this.findOne(id);
-    if (!product) {
-      throw new RpcException(`Product with id: #${id} Not Found`);
-    }
-    await this.productModel.updateOne(
-      { id },
-      { $set: { available: false } },
-    );
-    const removed = await this.productModel
-      .findOne({ id })
+  async remove(id: number, companyId?: string) {
+    await this.findOne(id, companyId);
+    const filter: Record<string, unknown> = { id };
+    if (companyId) filter.companyId = companyId;
+    await this.productModel.updateOne(filter, { $set: { available: false } });
+    return await this.productModel
+      .findOne(filter)
       .lean<Product | null>()
       .exec();
-    return removed;
   }
-  async validateProducts(ids: number[]) {
-    ids = Array.from(new Set(ids));
+
+  /**
+   * Validate that the given numeric ids exist (and belong to companyId when
+   * provided). Accepts both legacy `number[]` payload and `{ ids, companyId }`.
+   */
+  async validateProducts(
+    payload: number[] | { ids: number[]; companyId?: string },
+  ) {
+    const ids = Array.isArray(payload) ? payload : payload.ids;
+    const companyId = Array.isArray(payload) ? undefined : payload.companyId;
+    const uniqueIds = Array.from(new Set(ids));
+
+    const filter: Record<string, unknown> = { id: { $in: uniqueIds } };
+    if (companyId) filter.companyId = companyId;
+
     const products = await this.productModel
-      .find({ id: { $in: ids } })
+      .find(filter)
       .lean<Product[]>()
       .exec();
-    if(products.length !== ids.length) {
+    if (products.length !== uniqueIds.length) {
       throw new RpcException({
-        message: `Some Product with Not Found`,
+        message: 'Some products were not found',
         status: HttpStatus.BAD_REQUEST,
       });
     }
-
     return products;
   }
 }
