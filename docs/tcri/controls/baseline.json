@@ -1,0 +1,598 @@
+{
+  "serviceId": "launcher-products-ms",
+  "sourcePrefix": "products-launcher/products-ms/",
+  "scope": "observed initial source, not approved business rules",
+  "records": [
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "HTTP",
+      "direction": "produce",
+      "mode": "request/reply",
+      "contract": "<dynamic>",
+      "method": "GET",
+      "symbol": "AxiosAdapter.get",
+      "baseHint": "this.httpService.get",
+      "optionsHash": null,
+      "callHash": "50592c7ac98917f66f12a4f6f6214293f2ace6ed118c307b7aaa0cebc9050319",
+      "file": "products-launcher/products-ms/src/common/adapters/axios.adapter.ts",
+      "line": 13,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "schema",
+      "direction": "definition",
+      "mode": "DTO",
+      "contract": "PaginationDto",
+      "schemaHash": "dd0b6f6e62a1655f253c9da9980c2e6a8d3e696ee0dae78802ee6ba93867d14b",
+      "fields": [
+        {
+          "name": "page",
+          "optional": true,
+          "type": "12886f9d00055adf24c40579e22d31b2b45f2023f892954ffd5567beb60825f8",
+          "defaultHash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "validation": [
+            {
+              "name": "IsPositive",
+              "hash": "3aa833b09ca0b94cb0ffe6bd2f4c479c6d5b4dfb613e4c36073dccd667cc0652"
+            },
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "Type",
+              "hash": "280b76ed5e9fcfe6e3831172e380a19d16ca73aa53937a635fb051176f4ec9a6"
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "optional": true,
+          "type": "12886f9d00055adf24c40579e22d31b2b45f2023f892954ffd5567beb60825f8",
+          "defaultHash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+          "validation": [
+            {
+              "name": "IsPositive",
+              "hash": "3aa833b09ca0b94cb0ffe6bd2f4c479c6d5b4dfb613e4c36073dccd667cc0652"
+            },
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "Type",
+              "hash": "280b76ed5e9fcfe6e3831172e380a19d16ca73aa53937a635fb051176f4ec9a6"
+            }
+          ]
+        },
+        {
+          "name": "companyId",
+          "optional": true,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsMongoId",
+              "hash": "2a961202f2949955b52f35f4800eb179e5a35b8fe67ce4c9a984f24c3e2da722"
+            }
+          ]
+        },
+        {
+          "name": "category",
+          "optional": true,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsString",
+              "hash": "2e34f1bcee86b1b573961b2bc45c31fcfac1db5d5c3528ba9a8a1befeea26e1e"
+            }
+          ]
+        }
+      ],
+      "file": "products-launcher/products-ms/src/common/dto/pagination.dto.ts",
+      "line": 3,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "schema",
+      "direction": "definition",
+      "mode": "type",
+      "contract": "HttpInterfaceAdapter",
+      "schemaHash": "a186d6d401818cfc06b449042a81ce1c269fb622f58dde432a5a2dd508cca50f",
+      "file": "products-launcher/products-ms/src/common/interfaces/http-interfase-adapter.ts",
+      "line": 1,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "schema",
+      "direction": "definition",
+      "mode": "type",
+      "contract": "EnvVars",
+      "schemaHash": "b8cf3780d0130b0d9b6e2d86b729e840d709cbcb309e08216718ea7647de210d",
+      "file": "products-launcher/products-ms/src/config/envs.ts",
+      "line": 4,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "configuration",
+      "direction": "definition",
+      "mode": "bootstrap",
+      "contract": "useGlobalPipes",
+      "configurationHash": "cfadc911489342368550184c9f13fc55df49ab79b35f336d46cfb719b81b9e2c",
+      "symbol": "bootstrap",
+      "file": "products-launcher/products-ms/src/main.ts",
+      "line": 19,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "configuration",
+      "direction": "definition",
+      "mode": "bootstrap",
+      "contract": "listen",
+      "configurationHash": "7d6aa88a429afb85d3f29910fd9c101acdb01ed90ca30725cd4c4127c7bc552e",
+      "symbol": "bootstrap",
+      "file": "products-launcher/products-ms/src/main.ts",
+      "line": 24,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "schema",
+      "direction": "definition",
+      "mode": "DTO",
+      "contract": "CreateProductDto",
+      "schemaHash": "721f8314fb3d3be7722df06f4437aa5f20b658474abfcf6613c766dc55e9b7bd",
+      "fields": [
+        {
+          "name": "companyId",
+          "optional": false,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsMongoId",
+              "hash": "2a961202f2949955b52f35f4800eb179e5a35b8fe67ce4c9a984f24c3e2da722"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "optional": false,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsString",
+              "hash": "2e34f1bcee86b1b573961b2bc45c31fcfac1db5d5c3528ba9a8a1befeea26e1e"
+            }
+          ]
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsString",
+              "hash": "2e34f1bcee86b1b573961b2bc45c31fcfac1db5d5c3528ba9a8a1befeea26e1e"
+            }
+          ]
+        },
+        {
+          "name": "price",
+          "optional": false,
+          "type": "12886f9d00055adf24c40579e22d31b2b45f2023f892954ffd5567beb60825f8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsNumber",
+              "hash": "45efb6ba2c40c7cf7c25de548cad5a9e29f3a295a3ef98108fb7a1f750e1c8f4"
+            },
+            {
+              "name": "Min",
+              "hash": "5b881880b20935e2341a3365ecb1839aba05483ea46fce5e5ef74ae8d4ff7d8e"
+            },
+            {
+              "name": "Type",
+              "hash": "280b76ed5e9fcfe6e3831172e380a19d16ca73aa53937a635fb051176f4ec9a6"
+            }
+          ]
+        },
+        {
+          "name": "currency",
+          "optional": true,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsString",
+              "hash": "2e34f1bcee86b1b573961b2bc45c31fcfac1db5d5c3528ba9a8a1befeea26e1e"
+            }
+          ]
+        },
+        {
+          "name": "sku",
+          "optional": true,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsString",
+              "hash": "2e34f1bcee86b1b573961b2bc45c31fcfac1db5d5c3528ba9a8a1befeea26e1e"
+            }
+          ]
+        },
+        {
+          "name": "imageUrl",
+          "optional": true,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsString",
+              "hash": "2e34f1bcee86b1b573961b2bc45c31fcfac1db5d5c3528ba9a8a1befeea26e1e"
+            }
+          ]
+        },
+        {
+          "name": "category",
+          "optional": true,
+          "type": "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsString",
+              "hash": "2e34f1bcee86b1b573961b2bc45c31fcfac1db5d5c3528ba9a8a1befeea26e1e"
+            }
+          ]
+        },
+        {
+          "name": "stock",
+          "optional": true,
+          "type": "12886f9d00055adf24c40579e22d31b2b45f2023f892954ffd5567beb60825f8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsInt",
+              "hash": "94db9f66ec480f5e2843304aa4942d39ef4151037cc529647a6c882a5d772bfd"
+            },
+            {
+              "name": "Min",
+              "hash": "5b881880b20935e2341a3365ecb1839aba05483ea46fce5e5ef74ae8d4ff7d8e"
+            },
+            {
+              "name": "Type",
+              "hash": "280b76ed5e9fcfe6e3831172e380a19d16ca73aa53937a635fb051176f4ec9a6"
+            }
+          ]
+        },
+        {
+          "name": "available",
+          "optional": true,
+          "type": "bf84d3d60e93cc959793d5c9d8308fbcf868f673cb032f461c9676f0480cc29e",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsOptional",
+              "hash": "457d9e476983248e42d35ac12e7aaa3360a8b48eaeee7e023f541e7fbd9501f6"
+            },
+            {
+              "name": "IsBoolean",
+              "hash": "fed2a64a4430cfd883731cb3a4f6754b2a6608927933db440e4e10f6f1627116"
+            }
+          ]
+        }
+      ],
+      "file": "products-launcher/products-ms/src/products/dto/create-product.dto.ts",
+      "line": 12,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "schema",
+      "direction": "definition",
+      "mode": "DTO",
+      "contract": "UpdateProductDto",
+      "schemaHash": "8bf9bf8eda82506d5741d50a44c5fc008d81d2b04130ddf95f2086b3774e432e",
+      "fields": [
+        {
+          "name": "id",
+          "optional": false,
+          "type": "12886f9d00055adf24c40579e22d31b2b45f2023f892954ffd5567beb60825f8",
+          "defaultHash": null,
+          "validation": [
+            {
+              "name": "IsNumber",
+              "hash": "d07fc250816ffac39400519f4d8b8c01b6fd40784138ee71de86c4279b2bf8c6"
+            },
+            {
+              "name": "IsPositive",
+              "hash": "3aa833b09ca0b94cb0ffe6bd2f4c479c6d5b4dfb613e4c36073dccd667cc0652"
+            }
+          ]
+        }
+      ],
+      "file": "products-launcher/products-ms/src/products/dto/update-product.dto.ts",
+      "line": 5,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "NATS",
+      "direction": "consume",
+      "mode": "request/reply",
+      "contract": "{cmd:create_product}",
+      "symbol": "ProductsController.create",
+      "parameters": [
+        {
+          "name": "createProductDto",
+          "type": "03d5c60b828abf1e03d72d26e284d8a4eeac41e2b94f132a9ed5ecf282d46223"
+        }
+      ],
+      "guards": [],
+      "bodyHash": "f175a4234b5988c2cbd09d12ea90ac6f3eded50dda2b695193ef648863028353",
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "line": 13,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "NATS",
+      "direction": "consume",
+      "mode": "request/reply",
+      "contract": "{cmd:find_all_products}",
+      "symbol": "ProductsController.findAll",
+      "parameters": [
+        {
+          "name": "paginationDto",
+          "type": "518eeddc8204037a823599d0f143d51b91f7bf444a4ea3f1e626de188208eaa9"
+        }
+      ],
+      "guards": [],
+      "bodyHash": "332b093cf263979a587282d882c2182f74cdae78886d76e54d2fce32e3e7f2da",
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "line": 19,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "NATS",
+      "direction": "consume",
+      "mode": "request/reply",
+      "contract": "{cmd:find_one_product}",
+      "symbol": "ProductsController.findOne",
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "07bcdd29fb69c5a6bab711df50ce3eaeef9480304974f3d03b5c04bec30318f8"
+        }
+      ],
+      "guards": [],
+      "bodyHash": "9d22437b798247337e8d42800ebbc08c1a4fe5c85db7d3e9ebc654dc8e68d2b4",
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "line": 25,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "NATS",
+      "direction": "consume",
+      "mode": "request/reply",
+      "contract": "{cmd:update_product}",
+      "symbol": "ProductsController.update",
+      "parameters": [
+        {
+          "name": "updateProductDto",
+          "type": "e1fa1a5a2f06aead72f2a8f3f9340a9dcb7dec6e14fa0e11a48f566c2c8b1e86"
+        }
+      ],
+      "guards": [],
+      "bodyHash": "544f14e8bfe9c57cfebbd64ea415d7272c3c90cb22f97d7bab250213060d8483",
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "line": 34,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "NATS",
+      "direction": "consume",
+      "mode": "request/reply",
+      "contract": "{cmd:delete_product}",
+      "symbol": "ProductsController.remove",
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "07bcdd29fb69c5a6bab711df50ce3eaeef9480304974f3d03b5c04bec30318f8"
+        }
+      ],
+      "guards": [],
+      "bodyHash": "e7e4855be07984b1b3b2219af41780b3c598443772fc617b2af6a0b0c9438f7a",
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "line": 40,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "NATS",
+      "direction": "consume",
+      "mode": "request/reply",
+      "contract": "{cmd:validate_products}",
+      "symbol": "ProductsController.validateProducts",
+      "parameters": [
+        {
+          "name": "payload",
+          "type": "e60aa141c8a4441366ff99d8cac966d22e71bf4c510935c36517a558857f1dbe"
+        }
+      ],
+      "guards": [],
+      "bodyHash": "a1b8a68163dd51e66687fec929e46a151a1e0962af2e87dc45bd1111be482f06",
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "line": 46,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "schema",
+      "direction": "definition",
+      "mode": "type",
+      "contract": "CounterDocument",
+      "schemaHash": "d7817af58e5142ff473588affc0a41e50a0c946fb50034b89abece7f7b881059",
+      "file": "products-launcher/products-ms/src/products/schemas/counter.schema.ts",
+      "line": 4,
+      "state": "declarada",
+      "runtimeVerification": null
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "transport": "schema",
+      "direction": "definition",
+      "mode": "type",
+      "contract": "ProductDocument",
+      "schemaHash": "ae75588c4d269f2d51d12f38af78d4512815c231ce55b4c8663017497d0323a2",
+      "file": "products-launcher/products-ms/src/products/schemas/product.schema.ts",
+      "line": 4,
+      "state": "declarada",
+      "runtimeVerification": null
+    }
+  ],
+  "sourceHashes": [
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/app.module.ts",
+      "hash": "6f56812a273faf8eb1e1044cbba79d9d74dd27fb051281462cdfe7b3a3fb1874"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/common/adapters/axios.adapter.ts",
+      "hash": "4d07f1fece1a953bef6590843ca0b50778ac92868c0714ba6a56fc0ab488b2ee"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/common/dto/pagination.dto.ts",
+      "hash": "dae9932523eb078c45fa70003b65c4b55097a290db8698b102f5d100b1c19375"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/common/index.ts",
+      "hash": "223e02e623df93a04546159ab007d3099c43eb4f45151588d81efe213c534065"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/common/interfaces/http-interfase-adapter.ts",
+      "hash": "9d6e607373e7c20bc26a2d07dc27094be197838eee526a2e86e43daa2ffda2c2"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/common/rpc-custom-exception.filter.ts",
+      "hash": "33993fe1d95f803342c2f6d24663922273871f1c5b5186f82d1fc130cac09870"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/config/envs.ts",
+      "hash": "2c519478fafdfa39caacf5d3211b092ba5e2d65b7a708d977b8f669b4ad07f4e"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/main.ts",
+      "hash": "eb171c57292a2a2f49d0793dd86f6a0242a4e7652db769a5d3759b597c33dcd5"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/dto/create-product.dto.ts",
+      "hash": "b96cfb6deaa55b9f4fae7362108eb36e870efbece41a2bfb0b7aae44baf9da06"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/dto/update-product.dto.ts",
+      "hash": "6ddf530b77420e86f5d09a53c2be84bfe3ac157366209fa5b2a7272273ee8a93"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/entities/product.entity.ts",
+      "hash": "1ce8d7584a4f02ff92b1e5edb99f30c408d4bd24acb7d2bef431c07efa0a3dbb"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "hash": "61baa8b9f5f9c95f146c5669601faca9559b20b74e9569141ef8c5a8d246c22e"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/products.module.ts",
+      "hash": "74ebb92efef3eb3413059a3367eef1af701091c389d679e33072bd1902fd6f7b"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/products.service.ts",
+      "hash": "5821c2430be66a78d7903f9ae52d5703a0d2f77b82bead0ffb6a4d730fcd525b"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/schemas/counter.schema.ts",
+      "hash": "c7ae910aa1d64fef0305942996364979fca915fc5883f80d9f61d6bdf23b3fc8"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/src/products/schemas/product.schema.ts",
+      "hash": "e4f87681e60c075a84500ae3984d66dbf7156558929f1f7f9a070b27746dfb7e"
+    },
+    {
+      "serviceId": "launcher-products-ms",
+      "file": "products-launcher/products-ms/prisma/schema.prisma",
+      "hash": "b59ff25a9d4079c2aaa1b70cd0e7e47391e6ddeb3f268c694c250a4117e8a72f"
+    }
+  ]
+}

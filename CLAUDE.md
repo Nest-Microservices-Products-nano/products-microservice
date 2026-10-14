@@ -87,15 +87,14 @@ Retorna producto creado
 src/
 ├── app.module.ts
 ├── main.ts
-├── products/               # Módulo principal
+├── products/               # Módulo principal (8 items)
 │   ├── products.controller.ts
 │   ├── products.module.ts
 │   ├── products.service.ts
 │   ├── dto/
 │   └── entities/
-├── categories/             # Categorías
-├── common/                 # Utilidades
-└── config/                 # Configuración
+├── common/                 # Utilidades compartidas (5 items)
+└── config/                 # Configuración (1 item)
 ```
 
 ## 5. Modelos de Datos / Entidades Clave

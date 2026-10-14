@@ -1,0 +1,25 @@
+name: TCRI component contracts
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install isolated parser only
+        run: npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP/tcri-parser" typescript@5.1.6
+      - name: Test scanner
+        env:
+          TCRI_TYPESCRIPT_ROOT: ${{ runner.temp }}/tcri-parser
+        run: node --test docs/tcri/controls/contracts.test.cjs
+      - name: Review observed source and contracts
+        env:
+          TCRI_TYPESCRIPT_ROOT: ${{ runner.temp }}/tcri-parser
+        run: node docs/tcri/controls/service-contract-check.cjs
+# This is not full product acceptance. Pipeline activation and private repository permissions are owner responsibilities.

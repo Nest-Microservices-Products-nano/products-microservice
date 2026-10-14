@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "serviceId": "launcher-products-ms",
+  "relativePath": "products-launcher/products-ms",
+  "classification": "Microservicio",
+  "status": "Implementada sin verificar",
+  "purpose": "Catálogo: altas, consulta, modificación, baja y validación de productos.",
+  "capabilities": [
+    {
+      "id": "launcher-products-ms-F001",
+      "name": "products.controller",
+      "status": "Implementada sin verificar",
+      "evidence": [
+        {
+          "file": "products-launcher/products-ms/src/products/products.controller.ts",
+          "line": 12,
+          "symbol": "create"
+        },
+        {
+          "file": "products-launcher/products-ms/src/products/products.controller.ts",
+          "line": 15,
+          "symbol": "findAll"
+        },
+        {
+          "file": "products-launcher/products-ms/src/products/products.controller.ts",
+          "line": 21,
+          "symbol": "findOne"
+        },
+        {
+          "file": "products-launcher/products-ms/src/products/products.controller.ts",
+          "line": 30,
+          "symbol": "update"
+        },
+        {
+          "file": "products-launcher/products-ms/src/products/products.controller.ts",
+          "line": 36,
+          "symbol": "remove"
+        },
+        {
+          "file": "products-launcher/products-ms/src/products/products.controller.ts",
+          "line": 42,
+          "symbol": "validateProducts"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Ejecutar cada contrato con entradas válidas e inválidas y comprobar respuestas y errores documentados.",
+        "Comprobar permisos y aislamiento entre compañías donde aplique.",
+        "Comprobar persistencia y efectos reales con datos sintéticos cuando aplique.",
+        "Confirmar registro efectivo y compatibilidad con consumidores antes de marcar verificada."
+      ],
+      "contracts": [
+        {
+          "kind": "MessagePattern",
+          "pattern": "{cmd:create_product}",
+          "registration": "registered-static"
+        },
+        {
+          "kind": "MessagePattern",
+          "pattern": "{cmd:find_all_products}",
+          "registration": "registered-static"
+        },
+        {
+          "kind": "MessagePattern",
+          "pattern": "{cmd:find_one_product}",
+          "registration": "registered-static"
+        },
+        {
+          "kind": "MessagePattern",
+          "pattern": "{cmd:update_product}",
+          "registration": "registered-static"
+        },
+        {
+          "kind": "MessagePattern",
+          "pattern": "{cmd:delete_product}",
+          "registration": "registered-static"
+        },
+        {
+          "kind": "MessagePattern",
+          "pattern": "{cmd:validate_products}",
+          "registration": "registered-static"
+        }
+      ],
+      "operations": [
+        {
+          "symbol": "create",
+          "parameters": [
+            {
+              "name": "createProductDto",
+              "type": "CreateProductDto",
+              "decorators": [
+                "Payload"
+              ]
+            }
+          ],
+          "returnType": "inferido/no declarado",
+          "decorators": [
+            "MessagePattern"
+          ],
+          "calls": [
+            "this.productsService.create"
+          ],
+          "errors": [],
+          "conditionSymbols": [],
+          "evidence": {
+            "file": "products-launcher/products-ms/src/products/products.controller.ts",
+            "line": 13
+          },
+          "classSymbol": "ProductsController",
+          "id": "launcher-products-ms-F001-O01",
+          "owner": "launcher-products-ms",
+          "status": "Implementada sin verificar",
+          "acceptanceCriteria": [
+            "Invocar ProductsController.create mediante su contrato registrado con entrada válida y comprobar retorno declarado inferido/no declarado.",
+            "Probar entrada inválida y las ramas de error/delegación identificadas sin efectos no autorizados.",
+            "Comprobar permiso y compañía antes de permitir acceso al recurso cuando aplique."
+          ]
+        },
+        {
+          "symbol": "findAll",
+          "parameters": [
+            {
+              "name": "paginationDto",
+              "type": "PaginationDto",
+              "decorators": [
+                "Payload"
+              ]
+            }
+          ],
+          "returnType": "inferido/no declarado",
+          "decorators": [
+            "MessagePattern"
+          ],
+          "calls": [
+            "this.productsService.findAll"
+          ],
+          "errors": [],
+          "conditionSymbols": [],
+          "evidence": {
+            "file": "products-launcher/products-ms/src/products/products.controller.ts",
+            "line": 19
+          },
+          "classSymbol": "ProductsController",
+          "id": "launcher-products-ms-F001-O02",
+          "owner": "launcher-products-ms",
+          "status": "Implementada sin verificar",
+          "acceptanceCriteria": [
+            "Invocar ProductsController.findAll mediante su contrato registrado con entrada válida y comprobar retorno declarado inferido/no declarado.",
+            "Probar entrada inválida y las ramas de error/delegación identificadas sin efectos no autorizados.",
+            "Comprobar permiso y compañía antes de permitir acceso al recurso cuando aplique."
+          ]
+        },
+        {
+          "symbol": "findOne",
+          "parameters": [
+            {
+              "name": "payload",
+              "type": "{ id: number | string; companyId?: string }",
+              "decorators": [
+                "Payload"
+              ]
+            }
+          ],
+          "returnType": "inferido/no declarado",
+          "decorators": [
+            "MessagePattern"
+          ],
+          "calls": [
+            "this.productsService.findOne"
+          ],
+          "errors": [],
+          "conditionSymbols": [],
+          "evidence": {
+            "file": "products-launcher/products-ms/src/products/products.controller.ts",
+            "line": 25
+          },
+          "classSymbol": "ProductsController",
+          "id": "launcher-products-ms-F001-O03",
+          "owner": "launcher-products-ms",
+          "status": "Implementada sin verificar",
+          "acceptanceCriteria": [
+            "Invocar ProductsController.findOne mediante su contrato registrado con entrada válida y comprobar retorno declarado inferido/no declarado.",
+            "Probar entrada inválida y las ramas de error/delegación identificadas sin efectos no autorizados.",
+            "Comprobar permiso y compañía antes de permitir acceso al recurso cuando aplique."
+          ]
+        },
+        {
+          "symbol": "update",
+          "parameters": [
+            {
+              "name": "updateProductDto",
+              "type": "UpdateProductDto",
+              "decorators": [
+                "Payload"
+              ]
+            }
+          ],
+          "returnType": "inferido/no declarado",
+          "decorators": [
+            "MessagePattern"
+          ],
+          "calls": [
+            "this.productsService.update"
+          ],
+          "errors": [],
+          "conditionSymbols": [],
+          "evidence": {
+            "file": "products-launcher/products-ms/src/products/products.controller.ts",
+            "line": 34
+          },
+          "classSymbol": "ProductsController",
+          "id": "launcher-products-ms-F001-O04",
+          "owner": "launcher-products-ms",
+          "status": "Implementada sin verificar",
+          "acceptanceCriteria": [
+            "Invocar ProductsController.update mediante su contrato registrado con entrada válida y comprobar retorno declarado inferido/no declarado.",
+            "Probar entrada inválida y las ramas de error/delegación identificadas sin efectos no autorizados.",
+            "Comprobar permiso y compañía antes de permitir acceso al recurso cuando aplique."
+          ]
+        },
+        {
+          "symbol": "remove",
+          "parameters": [
+            {
+              "name": "payload",
+              "type": "{ id: number | string; companyId?: string }",
+              "decorators": [
+                "Payload"
+              ]
+            }
+          ],
+          "returnType": "inferido/no declarado",
+          "decorators": [
+            "MessagePattern"
+          ],
+          "calls": [
+            "this.productsService.remove"
+          ],
+          "errors": [],
+          "conditionSymbols": [],
+          "evidence": {
+            "file": "products-launcher/products-ms/src/products/products.controller.ts",
+            "line": 40
+          },
+          "classSymbol": "ProductsController",
+          "id": "launcher-products-ms-F001-O05",
+          "owner": "launcher-products-ms",
+          "status": "Implementada sin verificar",
+          "acceptanceCriteria": [
+            "Invocar ProductsController.remove mediante su contrato registrado con entrada válida y comprobar retorno declarado inferido/no declarado.",
+            "Probar entrada inválida y las ramas de error/delegación identificadas sin efectos no autorizados.",
+            "Comprobar permiso y compañía antes de permitir acceso al recurso cuando aplique."
+          ]
+        },
+        {
+          "symbol": "validateProducts",
+          "parameters": [
+            {
+              "name": "payload",
+              "type": "number[] | { ids: number[]; companyId?: string }",
+              "decorators": [
+                "Payload"
+              ]
+            }
+          ],
+          "returnType": "inferido/no declarado",
+          "decorators": [
+            "MessagePattern"
+          ],
+          "calls": [
+            "this.productsService.validateProducts"
+          ],
+          "errors": [],
+          "conditionSymbols": [],
+          "evidence": {
+            "file": "products-launcher/products-ms/src/products/products.controller.ts",
+            "line": 46
+          },
+          "classSymbol": "ProductsController",
+          "id": "launcher-products-ms-F001-O06",
+          "owner": "launcher-products-ms",
+          "status": "Implementada sin verificar",
+          "acceptanceCriteria": [
+            "Invocar ProductsController.validateProducts mediante su contrato registrado con entrada válida y comprobar retorno declarado inferido/no declarado.",
+            "Probar entrada inválida y las ramas de error/delegación identificadas sin efectos no autorizados.",
+            "Comprobar permiso y compañía antes de permitir acceso al recurso cuando aplique."
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "dependencies": [],
+  "contracts": [
+    {
+      "kind": "MessagePattern",
+      "pattern": "{cmd:create_product}",
+      "method": "create",
+      "registration": "registered-static",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/products/products.controller.ts",
+        "line": 12
+      },
+      "payloadEvidence": "products-launcher/products-ms/src/products/products.controller.ts",
+      "schemaStatus": "TypeScript source; DTO validation and runtime compatibility pending",
+      "inputs": [
+        {
+          "name": "createProductDto",
+          "type": "CreateProductDto",
+          "decorators": [
+            "Payload"
+          ]
+        }
+      ],
+      "returnType": "inferido/no declarado",
+      "flowCalls": [
+        "this.productsService.create"
+      ],
+      "errors": []
+    },
+    {
+      "kind": "MessagePattern",
+      "pattern": "{cmd:find_all_products}",
+      "method": "findAll",
+      "registration": "registered-static",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/products/products.controller.ts",
+        "line": 15
+      },
+      "payloadEvidence": "products-launcher/products-ms/src/products/products.controller.ts",
+      "schemaStatus": "TypeScript source; DTO validation and runtime compatibility pending",
+      "inputs": [
+        {
+          "name": "paginationDto",
+          "type": "PaginationDto",
+          "decorators": [
+            "Payload"
+          ]
+        }
+      ],
+      "returnType": "inferido/no declarado",
+      "flowCalls": [
+        "this.productsService.findAll"
+      ],
+      "errors": []
+    },
+    {
+      "kind": "MessagePattern",
+      "pattern": "{cmd:find_one_product}",
+      "method": "findOne",
+      "registration": "registered-static",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/products/products.controller.ts",
+        "line": 21
+      },
+      "payloadEvidence": "products-launcher/products-ms/src/products/products.controller.ts",
+      "schemaStatus": "TypeScript source; DTO validation and runtime compatibility pending",
+      "inputs": [
+        {
+          "name": "payload",
+          "type": "{ id: number | string; companyId?: string }",
+          "decorators": [
+            "Payload"
+          ]
+        }
+      ],
+      "returnType": "inferido/no declarado",
+      "flowCalls": [
+        "this.productsService.findOne"
+      ],
+      "errors": []
+    },
+    {
+      "kind": "MessagePattern",
+      "pattern": "{cmd:update_product}",
+      "method": "update",
+      "registration": "registered-static",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/products/products.controller.ts",
+        "line": 30
+      },
+      "payloadEvidence": "products-launcher/products-ms/src/products/products.controller.ts",
+      "schemaStatus": "TypeScript source; DTO validation and runtime compatibility pending",
+      "inputs": [
+        {
+          "name": "updateProductDto",
+          "type": "UpdateProductDto",
+          "decorators": [
+            "Payload"
+          ]
+        }
+      ],
+      "returnType": "inferido/no declarado",
+      "flowCalls": [
+        "this.productsService.update"
+      ],
+      "errors": []
+    },
+    {
+      "kind": "MessagePattern",
+      "pattern": "{cmd:delete_product}",
+      "method": "remove",
+      "registration": "registered-static",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/products/products.controller.ts",
+        "line": 36
+      },
+      "payloadEvidence": "products-launcher/products-ms/src/products/products.controller.ts",
+      "schemaStatus": "TypeScript source; DTO validation and runtime compatibility pending",
+      "inputs": [
+        {
+          "name": "payload",
+          "type": "{ id: number | string; companyId?: string }",
+          "decorators": [
+            "Payload"
+          ]
+        }
+      ],
+      "returnType": "inferido/no declarado",
+      "flowCalls": [
+        "this.productsService.remove"
+      ],
+      "errors": []
+    },
+    {
+      "kind": "MessagePattern",
+      "pattern": "{cmd:validate_products}",
+      "method": "validateProducts",
+      "registration": "registered-static",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/products/products.controller.ts",
+        "line": 42
+      },
+      "payloadEvidence": "products-launcher/products-ms/src/products/products.controller.ts",
+      "schemaStatus": "TypeScript source; DTO validation and runtime compatibility pending",
+      "inputs": [
+        {
+          "name": "payload",
+          "type": "number[] | { ids: number[]; companyId?: string }",
+          "decorators": [
+            "Payload"
+          ]
+        }
+      ],
+      "returnType": "inferido/no declarado",
+      "flowCalls": [
+        "this.productsService.validateProducts"
+      ],
+      "errors": []
+    }
+  ],
+  "persistence": [
+    {
+      "technology": "MongooseModule",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/app.module.ts",
+        "line": 3
+      }
+    },
+    {
+      "technology": "MongooseModule",
+      "evidence": {
+        "file": "products-launcher/products-ms/src/products/products.module.ts",
+        "line": 6
+      }
+    }
+  ],
+  "authorization": [],
+  "tests": [],
+  "registeredModules": [
+    "products-launcher/products-ms/src/app.module.ts",
+    "products-launcher/products-ms/src/products/products.module.ts"
+  ],
+  "registeredControllers": [
+    "products-launcher/products-ms/src/products/products.controller.ts"
+  ],
+  "testExecution": {
+    "status": "not-run",
+    "reason": "Esta auditoría estática no carga configuración ni conecta servicios."
+  },
+  "sourceHashes": [
+    {
+      "file": "products-launcher/products-ms/src/app.module.ts",
+      "sha256": "6f56812a273faf8eb1e1044cbba79d9d74dd27fb051281462cdfe7b3a3fb1874"
+    },
+    {
+      "file": "products-launcher/products-ms/src/common/adapters/axios.adapter.ts",
+      "sha256": "4d07f1fece1a953bef6590843ca0b50778ac92868c0714ba6a56fc0ab488b2ee"
+    },
+    {
+      "file": "products-launcher/products-ms/src/common/dto/pagination.dto.ts",
+      "sha256": "dae9932523eb078c45fa70003b65c4b55097a290db8698b102f5d100b1c19375"
+    },
+    {
+      "file": "products-launcher/products-ms/src/common/index.ts",
+      "sha256": "223e02e623df93a04546159ab007d3099c43eb4f45151588d81efe213c534065"
+    },
+    {
+      "file": "products-launcher/products-ms/src/common/interfaces/http-interfase-adapter.ts",
+      "sha256": "9d6e607373e7c20bc26a2d07dc27094be197838eee526a2e86e43daa2ffda2c2"
+    },
+    {
+      "file": "products-launcher/products-ms/src/common/rpc-custom-exception.filter.ts",
+      "sha256": "33993fe1d95f803342c2f6d24663922273871f1c5b5186f82d1fc130cac09870"
+    },
+    {
+      "file": "products-launcher/products-ms/src/config/envs.ts",
+      "sha256": "2c519478fafdfa39caacf5d3211b092ba5e2d65b7a708d977b8f669b4ad07f4e"
+    },
+    {
+      "file": "products-launcher/products-ms/src/main.ts",
+      "sha256": "eb171c57292a2a2f49d0793dd86f6a0242a4e7652db769a5d3759b597c33dcd5"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/dto/create-product.dto.ts",
+      "sha256": "b96cfb6deaa55b9f4fae7362108eb36e870efbece41a2bfb0b7aae44baf9da06"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/dto/update-product.dto.ts",
+      "sha256": "6ddf530b77420e86f5d09a53c2be84bfe3ac157366209fa5b2a7272273ee8a93"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/entities/product.entity.ts",
+      "sha256": "1ce8d7584a4f02ff92b1e5edb99f30c408d4bd24acb7d2bef431c07efa0a3dbb"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/products.controller.ts",
+      "sha256": "61baa8b9f5f9c95f146c5669601faca9559b20b74e9569141ef8c5a8d246c22e"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/products.module.ts",
+      "sha256": "74ebb92efef3eb3413059a3367eef1af701091c389d679e33072bd1902fd6f7b"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/products.service.ts",
+      "sha256": "5821c2430be66a78d7903f9ae52d5703a0d2f77b82bead0ffb6a4d730fcd525b"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/schemas/counter.schema.ts",
+      "sha256": "c7ae910aa1d64fef0305942996364979fca915fc5883f80d9f61d6bdf23b3fc8"
+    },
+    {
+      "file": "products-launcher/products-ms/src/products/schemas/product.schema.ts",
+      "sha256": "e4f87681e60c075a84500ae3984d66dbf7156558929f1f7f9a070b27746dfb7e"
+    },
+    {
+      "file": "products-launcher/products-ms/prisma/schema.prisma",
+      "sha256": "b59ff25a9d4079c2aaa1b70cd0e7e47391e6ddeb3f268c694c250a4117e8a72f"
+    }
+  ],
+  "testInventory": [],
+  "domainEntities": [
+    {
+      "symbol": "PaginationDto",
+      "kind": "DTO",
+      "file": "products-launcher/products-ms/src/common/dto/pagination.dto.ts"
+    },
+    {
+      "symbol": "CreateProductDto",
+      "kind": "DTO",
+      "file": "products-launcher/products-ms/src/products/dto/create-product.dto.ts"
+    },
+    {
+      "symbol": "UpdateProductDto",
+      "kind": "DTO",
+      "file": "products-launcher/products-ms/src/products/dto/update-product.dto.ts"
+    },
+    {
+      "symbol": "Product",
+      "kind": "entity",
+      "file": "products-launcher/products-ms/src/products/entities/product.entity.ts"
+    },
+    {
+      "symbol": "Counter",
+      "kind": "schema",
+      "file": "products-launcher/products-ms/src/products/schemas/counter.schema.ts"
+    },
+    {
+      "symbol": "Product",
+      "kind": "schema",
+      "file": "products-launcher/products-ms/src/products/schemas/product.schema.ts"
+    }
+  ]
+}
