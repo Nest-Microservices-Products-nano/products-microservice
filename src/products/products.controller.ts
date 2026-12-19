@@ -24,7 +24,7 @@ export class ProductsController {
   //  @Get(':id')
   @MessagePattern({ cmd: 'find_one_product' })
   async findOne(
-    @Payload() payload: { id: number | string; companyId?: string },
+    @Payload() payload: { id: number | string; companyId: string },
   ) {
     const id = Number(payload.id);
     return this.productsService.findOne(id, payload.companyId);
@@ -38,7 +38,7 @@ export class ProductsController {
 
   //@Delete(':id')
   @MessagePattern({ cmd: 'delete_product' })
-  remove(@Payload() payload: { id: number | string; companyId?: string }) {
+  remove(@Payload() payload: { id: number | string; companyId: string }) {
     const id = Number(payload.id);
     return this.productsService.remove(id, payload.companyId);
   }
