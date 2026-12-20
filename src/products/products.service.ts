@@ -88,9 +88,14 @@ export class ProductsService {
     };
   }
 
-  async findOne(id: number, companyId?: string) {
-    const filter: Record<string, unknown> = { id, available: true };
-    if (companyId) filter.companyId = companyId;
+  async findOne(id: number, companyId: string) {
+    if (!companyId) {
+      throw new RpcException({
+        message: 'companyId is required',
+        status: HttpStatus.BAD_REQUEST,
+      });
+    }
+    const filter: Record<string, unknown> = { id, available: true, companyId };
     const product = await this.productModel
       .findOne(filter)
       .lean<Product | null>()
@@ -98,7 +103,7 @@ export class ProductsService {
     if (!product) {
       throw new RpcException({
         message: `Product with id: #${id} Not Found`,
-        status: HttpStatus.BAD_REQUEST,
+        status: HttpStatus.NOT_FOUND,
       });
     }
     return product;
@@ -108,8 +113,7 @@ export class ProductsService {
     const { id: __, companyId, ...data } = updateProductDto as any;
     await this.findOne(id, companyId);
 
-    const filter: Record<string, unknown> = { id };
-    if (companyId) filter.companyId = companyId;
+    const filter: Record<string, unknown> = { id, companyId };
 
     await this.productModel.updateOne(filter, { $set: data });
     return await this.productModel
@@ -118,10 +122,9 @@ export class ProductsService {
       .exec();
   }
 
-  async remove(id: number, companyId?: string) {
+  async remove(id: number, companyId: string) {
     await this.findOne(id, companyId);
-    const filter: Record<string, unknown> = { id };
-    if (companyId) filter.companyId = companyId;
+    const filter: Record<string, unknown> = { id, companyId };
     await this.productModel.updateOne(filter, { $set: { available: false } });
     return await this.productModel
       .findOne(filter)
