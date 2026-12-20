@@ -1,4 +1,4 @@
 .vscode/
 .env
-node__modules/
+node_modules/
 dist/
